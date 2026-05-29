@@ -1,21 +1,23 @@
 import mongoose from "mongoose";
 
-const ProdutoSchema = new mongoose.Schema({
+const produtoSchema = new mongoose.Schema(
+  {
     nome: {
-        type: String,
-        required: true
+      type: String,
+      required: true
     },
-     preco: {
-        type: Number,
-        required: true
+    preco: {
+      type: Number,
+      required: true
     },
-     estoque: {
-        type: Number,
-        default: 0
+    estoque: {
+      type: Number,
+      default: 0
     }
-},
-{
-    versionKey: false
-}
+  },
+  {
+    versionKey: false // Remove o campo __v gerado automaticamente pelo Mongoose
+  }
 );
-export default moongose.model("Produto", produtoSchema)
+
+export default mongoose.model("Produto", produtoSchema);
